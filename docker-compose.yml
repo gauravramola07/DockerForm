@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: item-backend
+    env_file:
+      - ./backend/.env
+    ports:
+      - "5002:5000"
+    networks:
+      - item-network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: item-frontend
+    environment:
+      BACKEND_URL: http://backend:5000
+      FRONTEND_PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - item-network
+
+networks:
+  item-network:
+    driver: bridge
