@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Submission</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="form-panel">
+      <div class="panel-header">
+        <p class="eyebrow">MongoDB Atlas Intake</p>
+        <h1>Item Submission</h1>
+      </div>
+
+      <% if (message) { %>
+        <div class="alert <%= status %>" role="status"><%= message %></div>
+      <% } %>
+
+      <form action="/submit" method="POST" class="item-form">
+        <label for="itemName">Item Name</label>
+        <input
+          id="itemName"
+          name="itemName"
+          type="text"
+          value="<%= formData.itemName || '' %>"
+          required
+        >
+
+        <label for="itemId">Item ID</label>
+        <input
+          id="itemId"
+          name="itemId"
+          type="text"
+          value="<%= formData.itemId || '' %>"
+          required
+        >
+
+        <label for="itemUuid">Item UUID</label>
+        <input
+          id="itemUuid"
+          name="itemUuid"
+          type="text"
+          value="<%= formData.itemUuid || '' %>"
+          placeholder="550e8400-e29b-41d4-a716-446655440000"
+          required
+        >
+
+        <label for="itemHash">Item Hash</label>
+        <input
+          id="itemHash"
+          name="itemHash"
+          type="text"
+          value="<%= formData.itemHash || '' %>"
+          required
+        >
+
+        <button type="submit">Submit Item</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
